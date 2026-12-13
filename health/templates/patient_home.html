@@ -1,0 +1,53 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block body %}
+
+<div class="container-fluid" style="margin-top:100px;margin-bottom:4%;width:92%">
+    <h2 align="center" style="font-weight:bold;font-family:roman">PATIENT DASHBOARD</h2><hr/>
+    <br>
+    <div class="text-center mb-4">
+        <h3>Welcome, {{ request.user.first_name|default:request.user.username }}!</h3>
+        <p class="text-muted">Check your heart disease risk using 13 clinical parameters, review past predictions, or find an approved doctor near you.</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <a href="{% url 'add_heartdetail' %}" style="text-decoration:none;">
+                <div style="padding:20px;background:#47769c;color:white;border-radius:4px;">
+                    <h4 style="font-weight:bold;">Predict Heart Disease</h4>
+                    <p style="color:#f0f0f0;margin-bottom:0;">Enter your 13 clinical test values to run the ML prediction model.</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6 mb-3">
+            <a href="{% url 'search_doctor' %}" style="text-decoration:none;">
+                <div style="padding:20px;background:#61bbb9;color:white;border-radius:4px;">
+                    <h4 style="font-weight:bold;">Search Doctor</h4>
+                    <p style="color:#f0f0f0;margin-bottom:0;">Find approved specialists by name, category, or city.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <a href="{% url 'view_search_pat' %}" style="text-decoration:none;">
+                <div style="padding:20px;background:#538482;color:white;border-radius:4px;">
+                    <h4 style="font-weight:bold;">Prediction History</h4>
+                    <p style="color:#f0f0f0;margin-bottom:0;">View your past heart disease prediction results and submitted values.</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6 mb-3">
+            <a href="{% url 'profile_doctor' %}" style="text-decoration:none;">
+                <div style="padding:20px;background:#4b605f;color:white;border-radius:4px;">
+                    <h4 style="font-weight:bold;">My Profile &amp; Feedback</h4>
+                    <p style="color:#f0f0f0;margin-bottom:0;">Review or update your personal details and contact information.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block body %}
+	<!-- register -->
+
+<center>
+
+	<section class="logins py-5">
+		<div class="container py-xl-5 py-lg-3">
+			<div class="title-section mb-md-5 mb-4">
+				<h6 class="w3ls-title-sub"></h6>
+				<br><br>
+				<h3 class="w3ls-title text-uppercase text-dark font-weight-bold">Add Heart Detail</h3>
+			</div><hr/>
+			<div class="login px-sm-12" style="width:100%">
+				{% if error_message %}
+				<div class="alert alert-danger" role="alert">{{ error_message }}</div>
+				{% endif %}
+				<form action="" method="post" enctype="multipart/form-data">
+					{% csrf_token %}
+					<div class="form-group row">
+						<div class="col-md-2">
+						<label>Age</label>
+						<input type="number" min="1" max="120" class="form-control" name="age" placeholder="e.g. 57" required="">
+						</div>
+					<div class="col-md-2">
+						<label>Sex</label>
+						<select class="form-control" name="sex" required="">
+							<option value="" disabled selected>Select</option>
+							<option value="1">Male (1)</option>
+							<option value="0">Female (0)</option>
+						</select>
+						</div>
+					<div class="col-md-2">
+						<label>Chest Pain (cp)</label>
+						<input type="number" min="0" max="3" class="form-control" name="cp" placeholder="0-3" required="">
+						</div>
+					<div class="col-md-2">
+						<label>Resting BP</label>
+						<input type="number" min="1" class="form-control" name="trestbps" placeholder="e.g. 130" required="">
+						</div>
+					<div class="col-md-2">
+						<label>Cholesterol</label>
+						<input type="number" min="1" class="form-control" name="chol" placeholder="e.g. 236" required="">
+						</div>
+					<div class="col-md-2">
+						<label>Fasting BS (fbs)</label>
+						<input type="number" min="0" max="1" class="form-control" name="fbs" placeholder="0 or 1" required="">
+						</div>
+				</div>
+				<div class="form-group row">
+					<div class="col-md-2">
+						<label>ECG (restecg)</label>
+						<input type="number" min="0" max="2" class="form-control" name="restecg" placeholder="0-2" required="">
+						</div>
+					<div class="col-md-2">
+						<label>Max Heart Rate</label>
+						<input type="number" min="1" class="form-control" name="thalach" placeholder="e.g. 174" required="">
+						</div>
+					<div class="col-md-2">
+						<label>Exercise Angina</label>
+						<input type="number" min="0" max="1" class="form-control" name="exang" placeholder="0 or 1" required="">
+						</div>
+					<div class="col-md-2">
+						<label>Oldpeak</label>
+						<input type="number" min="0" step="any" class="form-control" name="oldpeak" placeholder="e.g. 1.2" required="">
+						</div>
+					<div class="col-md-2">
+						<label>Slope</label>
+						<input type="number" min="0" max="2" class="form-control" name="slope" placeholder="0-2" required="">
+						</div>
+					<div class="col-md-2">
+						<label>Major Vessels (ca)</label>
+						<input type="number" min="0" max="4" class="form-control" name="ca" placeholder="0-4" required="">
+						</div>
+				</div>
+					<div class="col-md-2">
+						<label>Thalassemia (thal)</label>
+						<input type="number" min="0" max="3" class="form-control" name="thal" placeholder="0-3" required="">
+						</div>
+
+					<button type="submit" class="btn submit mt-4" style="background-color: #726f6e;">Send Heart data</button>
+				</form>
+			</div>
+		</div>
+	</section>
+	<!-- //register -->
+</center>
+{% endblock %}
